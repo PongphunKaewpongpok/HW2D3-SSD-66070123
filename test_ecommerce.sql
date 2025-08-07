@@ -17,3 +17,5 @@ INSERT INTO products (name, price, discount, review_count, image_url) VALUES
 SELECT * FROM products;
 
 ALTER TABLE products ADD COLUMN is_deleted BOOLEAN DEFAULT 0;
+
+ALTER TABLE products MODIFY id CHAR(36);

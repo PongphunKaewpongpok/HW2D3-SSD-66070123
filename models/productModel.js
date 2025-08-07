@@ -17,8 +17,9 @@ const Product = {
     },
     create: (productData, callback) => {
         const { name, price, discount, review_count, image_url } = productData;
-        const query = 'INSERT INTO products (name, price, discount, review_count, image_url) VALUES (?, ?, ?, ?, ?)';
-        db.query(query, [name, price, discount, review_count, image_url], callback);
+        const id = uuidv4();
+        const query = 'INSERT INTO products (id, name, price, discount, review_count, image_url) VALUES (?, ?, ?, ?, ?, ?)';
+        db.query(query, [id, name, price, discount, review_count, image_url], callback);
     },
     update: (id, productData, callback) => {
         const { name, price, discount, review_count, image_url } = productData;
